@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Raja Radio",
+  "short_name": "Raja Radio",
+  "description": "Free live FM and internet radio - Hindi, Bengali and English.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0b0d17",
+  "theme_color": "#101321",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    { "src": "icons/radio-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/radio-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/radio-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

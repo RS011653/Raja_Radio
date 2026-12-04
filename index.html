@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101321">
+  <meta name="description" content="Free live FM and internet radio for Hindi, Bengali and English music.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Raja Radio">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/radio-192.png">
+  <link rel="apple-touch-icon" href="icons/radio-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Raja Radio</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">♫</div>
+        <div><h1>Raja Radio</h1><p>Free music. Your station.</p></div>
+      </div>
+      <button id="installBtn" class="install-btn">＋ Install app</button>
+    </header>
+
+    <div id="installBanner" class="install-banner" hidden></div>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR PERSONAL RADIO</span>
+        <h2>Find your<br><em>frequency.</em></h2>
+        <p>Live FM and internet radio in Hindi, Bengali and English.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="disc"><span>♫</span></div><i></i><b></b></div>
+    </section>
+
+    <section class="player-card" aria-label="Radio player">
+      <div class="playing-row">
+        <div class="station-art" id="stationArt">♫</div>
+        <div class="station-meta">
+          <span class="eyebrow" id="playState">READY TO PLAY</span>
+          <h2 id="nowTitle">Choose a station</h2>
+          <p id="nowSubtitle">Your music will appear here</p>
+        </div>
+        <button id="favCurrent" class="heart-btn" title="Add current station to favourites" aria-label="Add current station to favourites">♡</button>
+      </div>
+      <div class="player-controls">
+        <button id="stopBtn" class="secondary-control" title="Stop playback" aria-label="Stop playback">■</button>
+        <button id="playBtn" class="play-control" title="Play or pause" aria-label="Play or pause">▶</button>
+        <div class="volume-wrap"><span>VOL</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume"></div>
+      </div>
+      <p id="playerMessage" class="player-message" role="status">Select a station below to start listening.</p>
+      <audio id="audio" preload="none" playsinline></audio>
+    </section>
+
+    <section class="browse-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">EXPLORE</span><h2>Radio stations</h2></div>
+        <button id="refreshBtn" class="text-btn">↻ Refresh</button>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Station category">
+        <button class="tab active" data-language="Popular" role="tab" aria-selected="true">📻 Popular FM</button>
+        <button class="tab" data-language="Kolkata" role="tab" aria-selected="false">Kolkata</button>
+        <button class="tab" data-language="Hindi" role="tab" aria-selected="false">Hindi</button>
+        <button class="tab" data-language="Bengali" role="tab" aria-selected="false">Bengali</button>
+        <button class="tab" data-language="English" role="tab" aria-selected="false">English</button>
+        <button class="tab" data-language="Favourites" role="tab" aria-selected="false">♥ Saved</button>
+      </div>
+      <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search any station, e.g. 92.7, Mirchi, Fever…" autocomplete="off" enterkeyhint="search"></label>
+      <div class="chips" id="quickChips">
+        <button class="chip" data-q="92.7">92.7 Big FM</button>
+        <button class="chip" data-q="Mirchi">Radio Mirchi</button>
+        <button class="chip" data-q="Fever">Fever FM</button>
+        <button class="chip" data-q="Red FM">Red FM</button>
+        <button class="chip" data-q="Radio City">Radio City</button>
+        <button class="chip" data-q="Ishq">Ishq FM</button>
+        <button class="chip" data-q="Vividh Bharati">Vividh Bharati</button>
+        <button class="chip" data-q="Friends FM">Friends 91.9</button>
+      </div>
+      <p id="listInfo" class="list-info"></p>
+      <div id="stationList" class="station-list" aria-live="polite">
+        <div class="loading"><span class="spinner"></span> Finding stations…</div>
+      </div>
+      <p class="source-note">Station directory: Radio-Browser community database. Availability and stream quality depend on each broadcaster. If one stream of a station fails, try another entry with the same name.</p>
+    </section>
+
+    <section class="utility-grid">
+      <div class="utility-card"><div class="utility-icon">◷</div><div><h3>Sleep timer</h3><p>Stop radio automatically</p></div><select id="sleepTimer" aria-label="Sleep timer"><option value="0">Off</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">90 minutes</option></select></div>
+      <div class="utility-card"><div class="utility-icon">♫</div><div><h3>Headphones</h3><p>Use Bluetooth or wired headphones</p></div><span class="ready-pill">Ready</span></div>
+    </section>
+    <footer>Made for personal listening · Free to use</footer>
+  </main>
+
+  <!-- Install help (shown when the browser does not offer the automatic install prompt) -->
+  <div id="installModal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+      <h3 id="installTitle">Install Raja Radio</h3>
+      <div id="installSteps"></div>
+      <button id="closeModal" class="text-btn modal-close">Got it</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
